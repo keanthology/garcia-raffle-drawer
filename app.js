@@ -40,6 +40,7 @@ if(!data.session){login(failed);await new Promise(()=>{})}
 const {data:rows,error}=await sb.from('hosts').select('email');
 if(error||!rows.length){await sb.auth.signOut();login(error?'Could not check host access. Refresh and try again.':data.session.user.email+' is not an approved host.');await new Promise(()=>{})}}
 $('heading').innerHTML='<img src="GAPB26.png" alt="GARCIAssemble Raffle">';
+$('draw').parentElement.insertAdjacentHTML('beforebegin','<div id="next"></div>');
 clear();await pull();
 sb.channel('raffle').on('postgres_changes',{event:'*',schema:'public',table:'raffle'},p=>apply(p.new)).subscribe(x=>{if(x==='SUBSCRIBED')pull()});
 setInterval(pull,10000)}
@@ -63,6 +64,7 @@ if(open.length)[...$('prizesleft').children].forEach((li,i)=>li.dataset.n=open.l
 const people=lines(cur().names).length,diff=people-slots.length;
 $('warn').hidden=!diff;
 if(diff){$('warn').textContent='⚠️ '+people+' participants but '+slots.length+' prizes. '+(diff>0?'Add '+diff+' more prize(s) or remove '+diff+' name(s).':'Add '+-diff+' more name(s) or remove '+-diff+' prize(s).');$('draw').disabled=true}
+$('next').textContent=p.length&&z?(busy?'Now drawing: ':'Next prize: ')+z:'';
 const rev=host&&!p.length&&cur().winners.length>(cur().revealed||0);
 $('draw').textContent=rev?'Reveal last winner':'Draw winner';if(rev)$('draw').disabled=busy;
 for(const id of ['reset','names','prizes','shuffle'])$(id).disabled=busy}

@@ -138,3 +138,7 @@ h1 img{display:block;margin:auto;max-width:min(100%,32rem);max-height:14vh}
 #list li,.chips li{border-radius:.9rem!important;margin-bottom:.35rem;border-bottom:0}
 .chips li::before{background:#8a5a2b!important;color:#fff!important}
 #prizesleft li::before{background:#e0a758!important;color:#1d1206!important}
+
+/* keep bulbs clear of text and buttons */
+#stage{padding:1.9rem 1rem 2.1rem!important}
+#next{color:#f3d9a4;font-weight:600;margin:0 0 .6rem;text-shadow:0 .1rem .2rem #000;overflow-wrap:anywhere}
