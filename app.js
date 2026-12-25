@@ -91,7 +91,7 @@ render();if(!champ)return;reel(['⚡',champ,'💥']);
 $('prize').textContent='🏆 Grand winner: '+champ+(z?' wins '+z:'');
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){magic();[0,450,900,1350].forEach(t=>setTimeout(sparks,t))}}
 function sparks(){const box=$('stage'),x=20+Math.random()*60,y=25+Math.random()*50;
-for(let i=0;i<36;i++){const s=document.createElement('i');s.className='spark';s.style.cssText='left:'+x+'%;top:'+y+'%;background:'+['#2dffa0','#fff','#9dffd4','#b9cbd6'][i%4];box.append(s);
+for(let i=0;i<36;i++){const s=document.createElement('i');s.className='spark';s.style.cssText='left:'+x+'%;top:'+y+'%;background:'+['#f0b44c','#fff','#f3d9a4','#c08a4a'][i%4];box.append(s);
 const a=i*10,d=80+Math.random()*180;
 s.animate([{transform:'rotate('+a+'deg) translateY(0)',opacity:1},{transform:'rotate('+a+'deg) translateY(-'+d+'px) scaleY(.2)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.1,.7,.3,1)',fill:'forwards'}).onfinish=()=>s.remove()}}
 function reel(items){const s=document.createElement('div');s.append(...items.map(t=>{const d=document.createElement('div');d.className='row';d.textContent=t;return d}));$('name').replaceChildren(s);return s}
