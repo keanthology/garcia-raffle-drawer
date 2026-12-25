@@ -142,3 +142,9 @@ h1 img{display:block;margin:auto;max-width:min(100%,32rem);max-height:14vh}
 /* keep bulbs clear of text and buttons */
 #stage{padding:1.9rem 1rem 2.1rem!important}
 #next{color:#f3d9a4;font-weight:600;margin:0 0 .6rem;text-shadow:0 .1rem .2rem #000;overflow-wrap:anywhere}
+
+/* ranking icons */
+#list li.r1::before,#list li.r2::before,#list li.r3::before{background:none!important;width:2.4rem!important;height:2.4rem!important;font-size:2rem!important;line-height:1;border-radius:0}
+#list li.r4::before{content:"4"!important}
+#list li.r5::before{content:"5"!important}
+#list li.r4::before,#list li.r5::before{width:2.4rem!important;height:2rem!important;border-radius:2rem;font-size:1rem!important}
