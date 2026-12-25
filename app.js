@@ -16,7 +16,7 @@ const {data,error}=await sb.from('raffle').update({data:db,version:ver+1}).eq('i
 if(error){$('msg').textContent='Not saved. Check the internet connection.';break}
 if(!data.length){saving=dirty=false;ver=-1;await pull();$('msg').textContent='Another host saved first, so your last change was not kept.';return}
 ver++}saving=false}
-function apply(row){if(!row||busy||saving||row.version<=ver)return;const had=ver<0?null:cur().winners.length;ver=row.version;db=normalize(row.data);
+function apply(row){if(!row||busy||saving||row.version<=ver)return;const had=ver<0?null:cur().winners.length;ver=row.version;db=normalize(row.data);if(!host)cur().winners=cur().winners.slice(0,cur().revealed||0);
 $('names').value=cur().names;$('prizes').value=cur().prizes;last=null;render();if(!host&&had!==null)announce(had)}
 let spotTimer;
 function announce(had){const w=cur().winners,n=w.length;if(n===had)return;
@@ -63,6 +63,8 @@ if(open.length)[...$('prizesleft').children].forEach((li,i)=>li.dataset.n=open.l
 const people=lines(cur().names).length,diff=people-slots.length;
 $('warn').hidden=!diff;
 if(diff){$('warn').textContent='⚠️ '+people+' participants but '+slots.length+' prizes. '+(diff>0?'Add '+diff+' more prize(s) or remove '+diff+' name(s).':'Add '+-diff+' more name(s) or remove '+-diff+' prize(s).');$('draw').disabled=true}
+const rev=host&&!p.length&&cur().winners.length>(cur().revealed||0);
+$('draw').textContent=rev?'Reveal last winner':'Draw winner';if(rev)$('draw').disabled=busy;
 for(const id of ['reset','names','prizes','shuffle'])$(id).disabled=busy}
 function ranked(){return [...cur().winners].reverse()}
 function magic(){
@@ -73,7 +75,9 @@ const r=el.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.create
 s.style.cssText='position:fixed;pointer-events:none;z-index:9;color:#f2c14e;left:'+(r.left+Math.random()*r.width*.9)+'px;top:'+(r.top+Math.random()*Math.min(r.height,240))+'px';document.body.append(s);
 s.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.4) rotate(90deg)',offset:.4},{opacity:0,transform:'translateY(-2.5rem) scale(.4) rotate(180deg)'}],{duration:900+Math.random()*600,delay:Math.random()*500,fill:'both'}).onfinish=()=>s.remove()}}}
 function rand(n){const a=new Uint32Array(1),lim=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=lim);return a[0]%n}
-function draw(){const p=pool(),z=nextPrize();if($('draw').disabled||!p.length)return;
+function draw(){const p=pool(),z=nextPrize();if($('draw').disabled)return;
+if(!p.length){if(cur().winners.length>(cur().revealed||0)){cur().revealed=(cur().revealed||0)+1;save();render()}return}
+cur().revealed=cur().winners.length;save();
 const win=p[rand(p.length)],quick=matchMedia('(prefers-reduced-motion:reduce)').matches;
 busy=true;last=null;render();$('stage').classList.add('spin');
 const items=['⚡',...Array.from({length:45},()=>p[rand(p.length)]),win,p[rand(p.length)]];
