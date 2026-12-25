@@ -161,3 +161,15 @@ h1 img{display:block;margin:auto;max-width:min(100%,32rem);max-height:14vh}
 #banner[hidden]{display:none}
 h1 img{filter:drop-shadow(0 0 .6rem #000) drop-shadow(0 0 1.4rem #000)}
 @media(min-width:60rem){.audience main{height:calc(100% - 3.5rem)}}
+
+/* laptop: no boxed scrolling, the whole page scrolls */
+@media(min-width:60rem){
+html,body{height:auto!important}
+main{height:auto!important}
+body:not(.audience) main{grid-template-rows:auto auto auto 1fr!important}
+main>.cols:nth-child(4),main>.cols:nth-child(5),main>.cols:nth-child(4) details{overflow:visible!important}
+main>.cols:nth-child(4){align-content:start;grid-template-rows:auto!important}
+main>.cols:nth-child(4) textarea{height:14rem!important}
+#list,.chips{max-height:none!important;overflow:visible!important}
+}
+#list li,.chips li{border-radius:1.6rem!important}
