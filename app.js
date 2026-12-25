@@ -19,13 +19,18 @@ ver++}saving=false}
 function apply(row){if(!row||busy||saving||row.version<=ver)return;ver=row.version;db=normalize(row.data);
 $('names').value=cur().names;$('prizes').value=cur().prizes;last=null;render()}
 async function pull(){const {data}=await sb.from('raffle').select('data,version').eq('id',1).single();apply(data)}
-function login(){return new Promise(done=>{const d=document.createElement('dialog');d.className='login';
-d.innerHTML='<h2>Host login</h2><input type="email" placeholder="Email" aria-label="Email"><input type="password" placeholder="Password" aria-label="Password"><button>Log in</button><p></p>';
+function login(msg){const d=document.createElement('dialog');d.className='login';
+d.innerHTML='<h2>Host login</h2><button>Sign in with Google</button><p role="alert"></p>';
+d.querySelector('p').textContent=msg||'';
 document.body.append(d);d.oncancel=e=>e.preventDefault();d.showModal();
-d.querySelector('button').onclick=async()=>{const [e,p]=d.querySelectorAll('input');
-const {error}=await sb.auth.signInWithPassword({email:e.value,password:p.value});
-if(error)d.querySelector('p').textContent=error.message;else{d.remove();done()}}})}
-async function start(){if(host&&!(await sb.auth.getSession()).data.session)await login();
+d.querySelector('button').onclick=async()=>{
+const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+if(error)d.querySelector('p').textContent=error.message}}
+async function start(){if(host){const failed=new URLSearchParams(location.hash.slice(1)).get('error_description')||new URLSearchParams(location.search).get('error_description');
+const {data}=await sb.auth.getSession();
+if(!data.session){login(failed);await new Promise(()=>{})}
+const {data:rows,error}=await sb.from('hosts').select('email');
+if(error||!rows.length){await sb.auth.signOut();login(error?'Could not check host access. Refresh and try again.':data.session.user.email+' is not an approved host.');await new Promise(()=>{})}}
 clear();await pull();
 sb.channel('raffle').on('postgres_changes',{event:'*',schema:'public',table:'raffle'},p=>apply(p.new)).subscribe(x=>{if(x==='SUBSCRIBED')pull()});
 setInterval(pull,10000)}
