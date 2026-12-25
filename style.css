@@ -152,3 +152,12 @@ h1 img{display:block;margin:auto;max-width:min(100%,32rem);max-height:14vh}
 /* rounder lists */
 #list li,.chips li{border-radius:999px!important;padding:.45rem 1.4rem .45rem .7rem!important}
 #list,.chips{border-radius:2.5rem!important;padding:.9rem!important}
+
+/* phones: lists grow and the whole page scrolls */
+@media(max-width:59.99rem){#list,.chips{max-height:none!important;overflow:visible!important}}
+
+/* audience banner and logo glow */
+#banner{background:linear-gradient(#f6d99a,#c08a4a);color:#1d1206;text-align:center;font-weight:700;font-size:1.15rem;padding:.6rem 1rem;overflow-wrap:anywhere}
+#banner[hidden]{display:none}
+h1 img{filter:drop-shadow(0 0 .6rem #000) drop-shadow(0 0 1.4rem #000)}
+@media(min-width:60rem){.audience main{height:calc(100% - 3.5rem)}}

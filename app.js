@@ -41,6 +41,9 @@ const {data:rows,error}=await sb.from('hosts').select('email');
 if(error||!rows.length){await sb.auth.signOut();login(error?'Could not check host access. Refresh and try again.':data.session.user.email+' is not an approved host.');await new Promise(()=>{})}}
 $('heading').innerHTML='<img src="GAPB26.png" alt="GARCIAssemble Raffle">';
 $('draw').parentElement.insertAdjacentHTML('beforebegin','<div id="next"></div>');
+for(const h of document.querySelectorAll('h2')){const t={'Still in the running':'Standing Strong','Prizes left':'Remaining Prizes'}[h.textContent];if(t)h.textContent=t}
+$('reset').textContent='Reset';
+if(!host)document.body.insertAdjacentHTML('afterbegin','<div id="banner" role="status" hidden></div>');
 clear();await pull();
 sb.channel('raffle').on('postgres_changes',{event:'*',schema:'public',table:'raffle'},p=>apply(p.new)).subscribe(x=>{if(x==='SUBSCRIBED')pull()});
 setInterval(pull,10000)}
@@ -65,6 +68,8 @@ const people=lines(cur().names).length,diff=people-slots.length;
 $('warn').hidden=!diff;
 if(diff){$('warn').textContent='⚠️ '+people+' participants but '+slots.length+' prizes. '+(diff>0?'Add '+diff+' more prize(s) or remove '+diff+' name(s).':'Add '+-diff+' more name(s) or remove '+-diff+' prize(s).');$('draw').disabled=true}
 $('next').textContent=p.length&&z?(busy?'Now drawing: ':'Next prize: ')+z:'';
+if(document.activeElement!==$('names'))$('names').value=p.join('\n');
+const banner=$('banner');if(banner){banner.hidden=!lines(cur().names).length;banner.textContent=p.length?(z?'Next prize: '+z:'Next draw coming up'):'All prizes have been drawn'}
 const rev=host&&!p.length&&cur().winners.length>(cur().revealed||0);
 $('draw').textContent=rev?'Reveal last winner':'Draw winner';if(rev)$('draw').disabled=busy;
 for(const id of ['reset','names','prizes','shuffle'])$(id).disabled=busy}
@@ -103,7 +108,7 @@ function ask(q,text,yes,act){$('q').textContent=q;$('confirm').querySelector('p'
 $('absent').onclick=()=>ask('R u sure '+last+' is not here?',last+' will be removed and another name drawn.','Yes, redraw',()=>{let w=cur().winners.pop();if(w.auto)w=cur().winners.pop();cur().absent.push(w.name);last=null;save();render();draw()});
 function clear(){last=null;reel(['⚡','Ready?','💥']);$('msg').textContent=''}
 function load(){$('names').value=cur().names;$('prizes').value=cur().prizes;clear();render()}
-for(const id of ['names','prizes'])$(id).oninput=e=>{cur()[id]=e.target.value;save();render()};
+for(const id of ['names','prizes'])$(id).oninput=e=>{cur()[id]=id==='names'?[e.target.value,...cur().winners.map(w=>w.name),...cur().absent].join('\n'):e.target.value;save();render()};
 $('shuffle').onclick=()=>{const a=lines(cur().names);for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}cur().names=$('names').value=a.join('\n');save();render();$('msg').textContent='Names shuffled.'};
 $('reset').onclick=()=>ask('R u sure you want to reset?','This clears all of this year’s winners.','Yes, reset',()=>{cur().winners=[];cur().absent=[];save();load()});
 $('no').onclick=()=>$('confirm').close();
