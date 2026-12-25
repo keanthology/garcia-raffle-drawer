@@ -16,8 +16,16 @@ const {data,error}=await sb.from('raffle').update({data:db,version:ver+1}).eq('i
 if(error){$('msg').textContent='Not saved. Check the internet connection.';break}
 if(!data.length){saving=dirty=false;ver=-1;await pull();$('msg').textContent='Another host saved first, so your last change was not kept.';return}
 ver++}saving=false}
-function apply(row){if(!row||busy||saving||row.version<=ver)return;ver=row.version;db=normalize(row.data);
-$('names').value=cur().names;$('prizes').value=cur().prizes;last=null;render()}
+function apply(row){if(!row||busy||saving||row.version<=ver)return;const had=ver<0?null:cur().winners.length;ver=row.version;db=normalize(row.data);
+$('names').value=cur().names;$('prizes').value=cur().prizes;last=null;render();if(!host&&had!==null)announce(had)}
+let spotTimer;
+function announce(had){const w=cur().winners,n=w.length;if(n===had)return;
+document.querySelector('.spot')?.remove();clearTimeout(spotTimer);
+if(n<had||pool().length===1)return;
+const x=w[n-1],d=document.createElement('div');d.className='spot';d.setAttribute('role','status');
+const box=document.createElement('div');
+for(const [tag,t] of [['small',x.auto?'Grand winner':'Winner'],['strong',x.name],['span',x.prize||'']]){const e=document.createElement(tag);e.textContent=t;box.append(e)}
+d.append(box);d.onclick=()=>d.remove();document.body.append(d);spotTimer=setTimeout(()=>d.remove(),8000)}
 async function pull(){const {data}=await sb.from('raffle').select('data,version').eq('id',1).single();apply(data)}
 function login(msg){const d=document.createElement('dialog');d.className='login';
 d.innerHTML='<h2>Host login</h2><button>Sign in with Google</button><p role="alert"></p>';
@@ -31,6 +39,7 @@ const {data}=await sb.auth.getSession();
 if(!data.session){login(failed);await new Promise(()=>{})}
 const {data:rows,error}=await sb.from('hosts').select('email');
 if(error||!rows.length){await sb.auth.signOut();login(error?'Could not check host access. Refresh and try again.':data.session.user.email+' is not an approved host.');await new Promise(()=>{})}}
+$('heading').innerHTML='<img src="GAPB26.png" alt="GARCIAssemble Raffle">';
 clear();await pull();
 sb.channel('raffle').on('postgres_changes',{event:'*',schema:'public',table:'raffle'},p=>apply(p.new)).subscribe(x=>{if(x==='SUBSCRIBED')pull()});
 setInterval(pull,10000)}
@@ -39,7 +48,6 @@ function pool(){const p=lines(cur().names);for(const n of [...cur().winners.map(
 function nextPrize(){const s=lines(cur().prizes).flatMap(l=>{const m=l.match(/^(.*?)\s+[x×]\s*(\d+)$/i);return Array(m?+m[2]:1).fill(m?m[1]:l)});return s[pool().length-1]||''}
 const PLACES=['🥇 Gold','🥈 Silver','🥉 Bronze','4th place','5th place'];
 function render(){
-$('heading').textContent='⚡ '+(db.title||'GARCIAssemble Raffle')+' '+db.current;
 const p=pool(),z=nextPrize();
 $('count').textContent=p.length+' still in the draw';
 $('prize').textContent=p.length?(PLACES[p.length-1]||'Now drawing')+(z?': '+z:''):cur().winners.length?'Everyone has been drawn. Merry Christmas!':'Add your participants below';
@@ -71,7 +79,7 @@ busy=true;last=null;render();$('stage').classList.add('spin');
 const items=['⚡',...Array.from({length:45},()=>p[rand(p.length)]),win,p[rand(p.length)]];
 const strip=reel(items),end='translateY('+(-(items.length-3)*1.4)+'em)';
 strip.style.transform=end;
-strip.animate([{transform:'translateY(0)'},{transform:end}],{duration:quick?1:5000,easing:'cubic-bezier(.12,.65,.12,1)'}).onfinish=()=>{cur().winners.push({name:win,prize:z});last=win;busy=false;save();render();$('prize').textContent='🎉 '+win+(z?' wins '+z:' is drawn');$('stage').classList.remove('spin');if(!quick)magic();if(!quick)[0,450,900].forEach(t=>setTimeout(sparks,t));
+strip.animate([{transform:'translateY(0)'},{transform:end}],{duration:5000,easing:'cubic-bezier(.12,.65,.12,1)'}).onfinish=()=>{cur().winners.push({name:win,prize:z});last=win;busy=false;save();render();$('prize').textContent='🎉 '+win+(z?' wins '+z:' is drawn');$('stage').classList.remove('spin');if(!quick)magic();if(!quick)[0,450,900].forEach(t=>setTimeout(sparks,t));
 if(p.length===2){busy=true;const t=$('prize').textContent;render();$('prize').textContent=t;setTimeout(crown,2500)}}}
 function crown(){const champ=pool()[0],z=nextPrize();busy=false;
 if(champ){cur().winners.push({name:champ,prize:z,auto:true});save()}

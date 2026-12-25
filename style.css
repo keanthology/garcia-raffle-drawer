@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Michroma&display=swap');
 
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3f0;--card:#fff;--ink:#10261d;--mute:#51685e;--red:#0f7a4f;--gold:#f2c14e;--line:#c5d4cc}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1f18;--card:#143026;--ink:#f1f7f3;--mute:#a5bdb2;--line:#2c4c3f}}
@@ -109,3 +110,14 @@ h2{font-size:1.35rem}
 .audience #stage,.audience main>.bar:nth-child(3),.audience main>.cols:nth-child(4),.audience #excel{display:none}
 @media(min-width:60rem){.audience main{grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr)}
 .audience main>.cols:nth-child(5){grid-area:2/1/4/2}.audience main>.bar:nth-child(6){grid-area:2/2}.audience main>#list{grid-area:2/2/4/3}}
+
+@font-face{font-family:"GA Bank";src:local("Bank Gothic"),local("BankGothic Md BT"),local("BankGothicBT-Medium"),url("bankgothic.ttf")}
+*{font-family:"GA Bank",Michroma,sans-serif!important}
+html{background:#070b0d;font-size:14px}
+body{background:none;font-size:.95rem}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),url("GAPB26%20BG.png") center/cover no-repeat}
+h1 img{display:block;margin:auto;max-width:min(100%,32rem);max-height:14vh}
+.spot{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.8);text-align:center;animation:spot .5s ease-out;cursor:pointer}
+.spot div{display:grid;gap:1rem;background:#0f1d18;border:.3rem solid #2dffa0;border-radius:1.5rem;padding:2rem;max-width:40rem;width:100%;overflow-wrap:anywhere;box-shadow:0 0 3rem #2dffa0;color:#fff}
+.spot strong{font-size:clamp(2rem,8vw,4.5rem);color:#f7c948}
+@keyframes spot{from{opacity:0;transform:scale(.8)}}
