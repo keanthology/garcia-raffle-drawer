@@ -148,3 +148,7 @@ h1 img{display:block;margin:auto;max-width:min(100%,32rem);max-height:14vh}
 #list li.r4::before{content:"4"!important}
 #list li.r5::before{content:"5"!important}
 #list li.r4::before,#list li.r5::before{width:2.4rem!important;height:2rem!important;border-radius:2rem;font-size:1rem!important}
+
+/* rounder lists */
+#list li,.chips li{border-radius:999px!important;padding:.45rem 1.4rem .45rem .7rem!important}
+#list,.chips{border-radius:2.5rem!important;padding:.9rem!important}
