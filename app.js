@@ -132,3 +132,5 @@ cell.border={top:line,left:line,bottom:line,right:line};cell.alignment={horizont
 if(n===1)cell.font={bold:true};else if(n<=6)cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFD966'}}}});
 const link=document.createElement('a');link.download='raffle-'+db.current+'.xlsx';link.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));link.click();
 $('msg').textContent='Excel file saved.'}catch(e){$('msg').textContent='The Excel file was not saved.'}}})();
+
+document.head.insertAdjacentHTML("beforeend",'<link rel="icon" type="image/jpeg" href="Avengers%20Logo.jpg">');
