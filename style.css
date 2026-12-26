@@ -178,3 +178,6 @@ main>.cols:nth-child(4) textarea{height:14rem!important}
 details,details *{box-sizing:border-box!important}
 details textarea{display:block;width:100%!important;max-width:100%}
 main>.cols:nth-child(4){column-gap:1rem!important}
+
+/* hide the small lines under the list headings */
+#leftcount,#prizesleft ~ p,h2 + p:has(+ #prizesleft){display:none!important}
