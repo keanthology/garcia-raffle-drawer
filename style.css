@@ -173,3 +173,8 @@ main>.cols:nth-child(4) textarea{height:14rem!important}
 #list,.chips{max-height:none!important;overflow:visible!important}
 }
 #list li,.chips li{border-radius:1.6rem!important}
+
+/* keep the input boxes inside their columns */
+details,details *{box-sizing:border-box!important}
+details textarea{display:block;width:100%!important;max-width:100%}
+main>.cols:nth-child(4){column-gap:1rem!important}

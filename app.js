@@ -70,6 +70,7 @@ if(diff){$('warn').textContent='⚠️ '+people+' participants but '+slots.lengt
 $('next').textContent=p.length&&z?(busy?'Now drawing: ':'Next prize: ')+z:'';
 if(document.activeElement!==$('names'))$('names').value=p.join('\n');
 const banner=$('banner');if(banner){banner.hidden=!lines(cur().names).length;banner.textContent=p.length?(z?'Next prize: '+z:'Next draw coming up'):'All prizes have been drawn'}
+$('prizesleft').parentElement.querySelector('h2').textContent=open.length+(open.length===1?' Remaining Prize':' Remaining Prizes');
 const rev=host&&!p.length&&cur().winners.length>(cur().revealed||0);
 $('draw').textContent=rev?'Reveal last winner':'Draw winner';if(rev)$('draw').disabled=busy;
 for(const id of ['reset','names','prizes','shuffle'])$(id).disabled=busy}
